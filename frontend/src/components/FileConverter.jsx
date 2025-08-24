@@ -12,7 +12,7 @@ import {
   AlertCircle,
   Loader2
 } from 'lucide-react';
-import { mockConversionProcess, mockFileValidation } from '../utils/mockData';
+import { conversionService, fileValidation, supportedFormats } from '../services/apiService';
 
 const FileConverter = ({ 
   title, 
