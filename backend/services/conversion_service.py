@@ -60,20 +60,16 @@ class ConversionService:
     async def word_to_pdf(input_path: str, output_path: str) -> bool:
         """Convert Word document to PDF"""
         try:
-            if platform.system() == "Windows":
-                # Use docx2pdf library for Windows
-                docx2pdf_convert(input_path, output_path)
-            else:
-                # Use LibreOffice for Linux/Unix systems
-                result = subprocess.run([
-                    'libreoffice', '--headless', '--convert-to', 'pdf',
-                    '--outdir', str(Path(output_path).parent),
-                    input_path
-                ], capture_output=True, text=True, timeout=60)
-                
-                if result.returncode != 0:
-                    # Fallback: Manual conversion using python-docx and reportlab
-                    await ConversionService._manual_word_to_pdf(input_path, output_path)
+            # Try LibreOffice first for all systems
+            result = subprocess.run([
+                'libreoffice', '--headless', '--convert-to', 'pdf',
+                '--outdir', str(Path(output_path).parent),
+                input_path
+            ], capture_output=True, text=True, timeout=60)
+            
+            if result.returncode != 0:
+                # Fallback: Manual conversion using python-docx and reportlab
+                await ConversionService._manual_word_to_pdf(input_path, output_path)
             
             return os.path.exists(output_path)
         except Exception as e:
