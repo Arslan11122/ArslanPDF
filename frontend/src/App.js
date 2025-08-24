@@ -1,51 +1,31 @@
-import { useEffect } from "react";
+import React from "react";
 import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
-  return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+import { Toaster } from "./components/ui/toaster";
+import Navbar from "./components/Navbar";
+import Home from "./pages/Home";
+import WordToPdf from "./pages/WordToPdf";
+import PdfToWord from "./pages/PdfToWord";
+import TxtToPdf from "./pages/TxtToPdf";
+import ImageToPdf from "./pages/ImageToPdf";
+import ExcelToPdf from "./pages/ExcelToPdf";
+import Features from "./pages/Features";
 
 function App() {
   return (
-    <div className="App">
+    <div className="App min-h-screen bg-gray-900">
       <BrowserRouter>
+        <Navbar />
         <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
+          <Route path="/" element={<Home />} />
+          <Route path="/word-to-pdf" element={<WordToPdf />} />
+          <Route path="/pdf-to-word" element={<PdfToWord />} />
+          <Route path="/txt-to-pdf" element={<TxtToPdf />} />
+          <Route path="/image-to-pdf" element={<ImageToPdf />} />
+          <Route path="/excel-to-pdf" element={<ExcelToPdf />} />
+          <Route path="/features" element={<Features />} />
         </Routes>
+        <Toaster />
       </BrowserRouter>
     </div>
   );
