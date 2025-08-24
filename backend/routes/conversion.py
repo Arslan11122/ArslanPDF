@@ -7,14 +7,14 @@ import asyncio
 from pathlib import Path
 import aiofiles
 
-from ..models.conversion import (
+from models.conversion import (
     ConversionJob, 
     ConversionResponse, 
     ConversionError, 
     ConversionStatus,
     ConversionFormat
 )
-from ..services.conversion_service import ConversionService
+from services.conversion_service import ConversionService
 
 router = APIRouter(prefix="/api/convert", tags=["conversion"])
 
