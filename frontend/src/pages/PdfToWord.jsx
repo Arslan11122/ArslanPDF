@@ -1,7 +1,7 @@
 import React from 'react';
 import FileConverter from '../components/FileConverter';
 import { FileText } from 'lucide-react';
-import { supportedFormats } from '../utils/mockData';
+import { supportedFormats } from '../services/apiService';
 
 const PdfToWord = () => {
   return (
@@ -10,7 +10,7 @@ const PdfToWord = () => {
         title="PDF to Word Converter"
         description="Extract and convert PDF content to editable Microsoft Word documents with accurate text and formatting preservation."
         fromFormat="pdf"
-        toFormat="docx"
+        toFormat="word"
         acceptedFiles=".pdf"
         allowedTypes={supportedFormats.pdfToWord}
         icon={FileText}

@@ -1,7 +1,7 @@
 import React from 'react';
 import FileConverter from '../components/FileConverter';
 import { Sheet } from 'lucide-react';
-import { supportedFormats } from '../utils/mockData';
+import { supportedFormats } from '../services/apiService';
 
 const ExcelToPdf = () => {
   return (

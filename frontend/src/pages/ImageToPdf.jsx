@@ -1,7 +1,7 @@
 import React from 'react';
 import FileConverter from '../components/FileConverter';
 import { Image } from 'lucide-react';
-import { supportedFormats } from '../utils/mockData';
+import { supportedFormats } from '../services/apiService';
 
 const ImageToPdf = () => {
   return (
