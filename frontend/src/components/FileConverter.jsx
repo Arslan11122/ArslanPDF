@@ -36,7 +36,7 @@ const FileConverter = ({
     const errors = [];
 
     selectedFiles.forEach(file => {
-      const validation = mockFileValidation(file, allowedTypes);
+      const validation = fileValidation.validateFile(file, allowedTypes);
       if (validation.valid) {
         validFiles.push({
           file,
