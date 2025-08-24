@@ -1,7 +1,7 @@
 import React from 'react';
 import FileConverter from '../components/FileConverter';
 import { FileText } from 'lucide-react';
-import { supportedFormats } from '../utils/mockData';
+import { supportedFormats } from '../services/apiService';
 
 const WordToPdf = () => {
   return (
