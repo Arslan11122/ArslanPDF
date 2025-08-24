@@ -288,7 +288,7 @@ End of test document."""
         # Test JPG to PDF
         try:
             with open(test_files['jpg'], 'rb') as f:
-                files = {'files': [('test_image.jpg', f, 'image/jpeg')]}
+                files = {'files': ('test_image.jpg', f, 'image/jpeg')}
                 response = requests.post(f"{self.backend_url}/convert/image-to-pdf", files=files, timeout=30)
             
             if response.status_code == 200:
