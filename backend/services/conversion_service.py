@@ -224,6 +224,14 @@ class ConversionService:
                 ], capture_output=True, text=True, timeout=60)
                 
                 if result.returncode == 0:
+                    # LibreOffice creates PDF with same base name as input
+                    input_base = Path(input_path).stem
+                    generated_pdf = Path(output_path).parent / f"{input_base}.pdf"
+                    
+                    # Move to expected output path if different
+                    if generated_pdf.exists() and str(generated_pdf) != output_path:
+                        os.rename(str(generated_pdf), output_path)
+                    
                     return os.path.exists(output_path)
             
             # Fallback: Manual conversion using openpyxl + reportlab
