@@ -132,7 +132,7 @@ End of test document."""
         # Test invalid file type (txt file to image endpoint)
         try:
             with open(test_files['txt'], 'rb') as f:
-                files = {'files': [('test.txt', f, 'text/plain')]}
+                files = {'files': ('test.txt', f, 'text/plain')}
                 response = requests.post(f"{self.backend_url}/convert/image-to-pdf", files=files, timeout=30)
             
             if response.status_code == 400:
