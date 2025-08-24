@@ -172,11 +172,26 @@ const FileConverter = ({
   };
 
   const downloadFile = (convertedFile) => {
-    // Mock download - in real app this would trigger actual download
-    toast({
-      title: "Download Started",
-      description: `Downloading ${convertedFile.convertedFileName}`,
-    });
+    try {
+      conversionService.downloadFile(convertedFile.jobId, convertedFile.convertedFileName);
+      
+      toast({
+        title: "Download Started",
+        description: `Downloading ${convertedFile.convertedFileName}`,
+      });
+      
+      // Optional: Cleanup files after download
+      setTimeout(() => {
+        conversionService.cleanupFiles(convertedFile.jobId);
+      }, 5000);
+      
+    } catch (error) {
+      toast({
+        title: "Download Error",
+        description: "Failed to download file",
+        variant: "destructive"
+      });
+    }
   };
 
   const downloadAll = () => {
