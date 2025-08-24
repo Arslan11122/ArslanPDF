@@ -101,31 +101,74 @@ const FileConverter = ({
 
     for (let i = 0; i < files.length; i++) {
       const fileData = files[i];
-      setConversionProgress(((i + 1) / files.length) * 100);
+      setConversionProgress(((i + 0.5) / files.length) * 100);
       
       try {
-        const result = await mockConversionProcess(fileData.file, fromFormat, toFormat);
-        converted.push({
-          ...result,
-          id: fileData.id,
-          originalFile: fileData
-        });
+        let result;
+        
+        // Determine conversion function based on formats
+        if (fromFormat === 'word' && toFormat === 'pdf') {
+          result = await conversionService.convertWordToPdf(fileData.file);
+        } else if (fromFormat === 'pdf' && toFormat === 'word') {
+          result = await conversionService.convertPdfToWord(fileData.file);
+        } else if (fromFormat === 'txt' && toFormat === 'pdf') {
+          result = await conversionService.convertTxtToPdf(fileData.file);
+        } else if (fromFormat === 'image' && toFormat === 'pdf') {
+          result = await conversionService.convertImageToPdf(fileData.file);
+        } else if (fromFormat === 'excel' && toFormat === 'pdf') {
+          result = await conversionService.convertExcelToPdf(fileData.file);
+        }
+        
+        if (result && result.success) {
+          // Poll for conversion status
+          const jobId = result.job_id;
+          let statusResult;
+          let attempts = 0;
+          const maxAttempts = 30; // 30 seconds timeout
+          
+          do {
+            await new Promise(resolve => setTimeout(resolve, 1000)); // Wait 1 second
+            statusResult = await conversionService.getConversionStatus(jobId);
+            attempts++;
+          } while (statusResult.status === 'processing' && attempts < maxAttempts);
+          
+          if (statusResult.status === 'completed') {
+            converted.push({
+              id: fileData.id,
+              originalFile: fileData,
+              convertedFileName: result.converted_filename,
+              fileSize: statusResult.converted_file_size || result.file_size,
+              conversionTime: statusResult.conversion_time ? `${statusResult.conversion_time}s` : 'N/A',
+              downloadUrl: statusResult.download_url,
+              jobId: jobId
+            });
+          } else {
+            throw new Error(statusResult.error_message || 'Conversion failed');
+          }
+        } else {
+          throw new Error(result.error || 'Conversion failed');
+        }
+        
       } catch (error) {
         toast({
           title: "Conversion Error",
-          description: `Failed to convert ${fileData.name}`,
+          description: `Failed to convert ${fileData.name}: ${error.message}`,
           variant: "destructive"
         });
       }
+      
+      setConversionProgress(((i + 1) / files.length) * 100);
     }
 
     setConvertedFiles(converted);
     setIsConverting(false);
     
-    toast({
-      title: "Conversion Complete!",
-      description: `Successfully converted ${converted.length} file(s)`,
-    });
+    if (converted.length > 0) {
+      toast({
+        title: "Conversion Complete!",
+        description: `Successfully converted ${converted.length} file(s)`,
+      });
+    }
   };
 
   const downloadFile = (convertedFile) => {
