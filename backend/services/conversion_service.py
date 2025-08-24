@@ -65,7 +65,15 @@ class ConversionService:
                 input_path
             ], capture_output=True, text=True, timeout=60)
             
-            if result.returncode != 0:
+            if result.returncode == 0:
+                # LibreOffice creates PDF with same base name as input
+                input_base = Path(input_path).stem
+                generated_pdf = Path(output_path).parent / f"{input_base}.pdf"
+                
+                # Move to expected output path if different
+                if generated_pdf.exists() and str(generated_pdf) != output_path:
+                    os.rename(str(generated_pdf), output_path)
+            else:
                 # Fallback: Manual conversion using python-docx and reportlab
                 await ConversionService._manual_word_to_pdf(input_path, output_path)
             
