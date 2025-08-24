@@ -13,8 +13,6 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib import colors
 from docx import Document
-from docx2pdf import convert as docx2pdf_convert
-from pdf2docx import Converter as PDF2DocxConverter
 import openpyxl
 from openpyxl import Workbook
 import PyPDF2
