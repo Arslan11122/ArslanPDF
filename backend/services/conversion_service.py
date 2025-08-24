@@ -106,21 +106,12 @@ class ConversionService:
     async def pdf_to_word(input_path: str, output_path: str) -> bool:
         """Convert PDF to Word document"""
         try:
-            # Use pdf2docx library
-            cv = PDF2DocxConverter(input_path)
-            cv.convert(output_path, start=0, end=None)
-            cv.close()
-            
+            # Use manual conversion method (fallback approach)
+            await ConversionService._manual_pdf_to_word(input_path, output_path)
             return os.path.exists(output_path)
         except Exception as e:
             print(f"PDF to Word conversion error: {e}")
-            # Fallback: Extract text and create simple Word doc
-            try:
-                await ConversionService._manual_pdf_to_word(input_path, output_path)
-                return True
-            except Exception as fallback_error:
-                print(f"Fallback PDF to Word error: {fallback_error}")
-                return False
+            return False
     
     @staticmethod
     async def _manual_pdf_to_word(input_path: str, output_path: str):
